@@ -1,0 +1,24 @@
+# Runs commands and reads files from users
+src/dsd_measure/adapters.py        # runs external programs from suite files (shell=True is possible)
+src/dsd_measure/plan.py            # reads suite files; a suite file is a program
+src/dsd_measure/dsf.py             # DSF reader (named in SECURITY.md as in scope)
+src/dsd_measure/wavio.py           # WAV reader (named in SECURITY.md as in scope)
+# Compiles and loads native code at run time
+src/dsd_measure/encode.py          # builds csrc/dsm.c with the system compiler into a per-user cache and loads it
+src/dsd_measure/csrc/**            # the C source that gets compiled and loaded (39 lines)
+src/dsd_measure/stimcache.py       # the cache of generated signals
+# Published for other people's pipelines
+.github/actions/gate/**            # composite action other repos run in their CI, pinned by tag
+containers/**                      # build recipes for the reference tools (pinned downloads with hashes)
+# Promises to users
+SECURITY.md                        # what is in scope and the "only run suite files you trust" warning
+# DECISION 2 (pipeline files): delete this block if a separate rule already reviews pipeline changes
+.github/workflows/ci.yml           # the required checks themselves
+.github/workflows/gate-selftest.yml   # tests the published gate action
+# The checks themselves (DRAFT, added by the pipeline setup)
+.github/workflows/security-approvals.yml
+.github/workflows/auto-tag.yml
+.github/scripts/security_approvals.py
+.github/scripts/auto_tag.py
+.github/security-paths
+.github/security-reviewers
